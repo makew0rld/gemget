@@ -28,7 +28,7 @@ var (
 	numRedirs      = flag.UintP("redirects", "r", 5, "How many redirects to follow before erroring out.")
 	header         = flag.Bool("header", false, "\nPrint out (even with --quiet) the response header to stdout in the format:\nHeader: <status> <meta>\n")
 	verFlag        = flag.BoolP("version", "v", false, "Find out what version of gemget you're running.")
-	maxSize        = flag.StringP("max-size", "m", "", "Set the file size limit. Any download that exceeds this size will\ncause an Info output and be deleted.\nLeaving it blank or setting to zero bytes will result in no limit.\nThis flag is ignored when outputting to stdout.\nFormat: <num> <optional-byte-size>\nExamples: 423, 3.2KiB, '2.5 MB', '22 MiB', '10gib', 3M\n")
+	maxSize        = flag.StringP("max-size", "m", "", "Set the file size limit. Any download that exceeds this size will\ncause an Info output and be deleted.\nLeaving it blank or setting to zero bytes will result in no limit.\nWhen outputting to stdout, a response that exceeds this size is cut off at the limit,\nan Info output is printed to stderr, and gemget exits with a non-zero status.\nFormat: <num> <optional-byte-size>\nExamples: 423, 3.2KiB, '2.5 MB', '22 MiB', '10gib', 3M\n")
 	maxSecs        = flag.UintP("max-time", "t", 0, "Set the downloading time limit, in seconds. Any download that\ntakes longer will cause an Info output and be deleted.\n")
 	inputFilePath  = flag.StringP("input-file", "f", "", "Input file with a single URL on each line. Empty lines or lines starting\nwith # are ignored. URLs on the command line will be processed first.\n")
 	noBar          = flag.Bool("no-progress-bar", false, "Disable the progress bar output.\n")

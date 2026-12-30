@@ -184,6 +184,26 @@ func fetch(n uint, u *url.URL, client *gemini.Client) {
 
 		// Output to stdout, otherwise save it to a file
 		if *output == "-" {
+			if maxBytes > 0 {
+				// Write at most the limit, then check whether more data follows.
+				written, err := io.Copy(os.Stdout, io.LimitReader(resp.Body, maxBytes))
+				if err != nil {
+					handleIOErr(err, resp, written, "", u.String())
+					return
+				}
+				var extra [1]byte
+				nExtra, rerr := io.ReadFull(resp.Body, extra[:])
+				if nExtra > 0 {
+					// -o - implies --quiet, but the issue asks for the info on stderr.
+					fmt.Fprintf(os.Stderr, "Info: Response is larger than max size limit: %s\n", u.String())
+					resp.Body.Close()
+					os.Exit(1)
+				}
+				if rerr != nil && rerr != io.EOF {
+					handleIOErr(rerr, resp, written, "", u.String())
+				}
+				return
+			}
 			written, err := io.Copy(os.Stdout, resp.Body)
 			if err != nil {
 				handleIOErr(err, resp, written, "", u.String())
